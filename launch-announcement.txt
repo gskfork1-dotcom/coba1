@@ -1,0 +1,37 @@
+🚀 BUG BOUNTY PROGRAM ISIAN!
+
+Saya membuka responsible disclosure program untuk peneliti keamanan. Ini adalah apa yang bisa kamu dapatkan:
+
+🎯 SCOPE: Web App (`*.iwansetiawan.dev`), Bot & Automation, Smart Contract
+🪲 SEVERITY & REWARD:
+  • Critical (RCE, Auth Bypass): $500 – $2,000
+  • High (Stored XSS, IDOR): $200 – $800
+  • Medium (CSRF, Misconfig): $50 – $300
+  • Low (Info Leak): $20 – $100
+
+📋 PROCESS:
+1. Kirim laporan ke security@iwansetiawan.dev
+2. Triage dalam 24 jam kerja
+3. Fix & reward setelah diverifikasi
+4. Hall of Fame untuk peneliti terbaik
+
+🛡️ SAFE HARBOR: Kami tidak akan menuntut legal bagi peneliti yang kooperatif dan mengikuti proses disclosure yang etis.
+
+📄 DOKUMEN: SECURITY.md + security.txt (standar IETF)
+🌐 LIVE: https://gskfork1-dotcom.github.io/coba1/
+📝 FORM LAPORAN: https://gskfork1-dotcom.github.io/coba1/bug-report.html
+
+💡 Mulai mencari bug dari hari ini! Setiap laporan valid akan kami proses dalam 48 jam.
+
+#BugBounty #SecurityResearch #HackerEthic #Cybersecurity #OpenSource #Disclosure
+
+🧵 Thread:
+1/5 — Scope terbatas pada domain yang disebutkan. Luar scope akan ditolak dengan baik.
+2/5 — Reward dibayarkan dalam crypto/e-wallet setelah fix diverifikasi. KYC untuk reward ≥$600.
+3/5 — Timeline: 24h acknowledgment, 48h triage, fix critical dalam 48h.
+4/5 — Kami menghargai responsible disclosure. Tidak ada disclosure publik sebelum fix.
+5/5 — Pertanyaan? Kirim email ke security@iwansetiawan.dev atau hubungi melalui portfolio.
+
+Laporkan bug sekarang: https://gskfork1-dotcom.github.io/coba1/bug-report.html
+
+— Iwan Setiawan (@gskfork1_dotcom) November 27, 2026
