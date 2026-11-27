@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporkan Bug | Bug Bounty Iwan Setiawan</title>
+<meta property="og:title" content="Laporkan Bug — Bug Bounty Program">
+<meta property="og:description" content="Form pelaporan kerentanan keamanan untuk Iwan Setiawan — Full Stack Developer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gskfork1-dotcom.github.io/coba1/bug-report.html">
+<meta property="og:image" content="https://gskfork1-dotcom.github.io/coba1/avatar.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="avatar.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f; --card:rgba(255,255,255,.04); --card-h:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.08); --border-h:rgba(99,102,241,.5);
+  --text:#e2e8f0; --muted:#94a3b8; --dim:#64748b;
+  --accent:#6366f1; --accent2:#a855f7; --accent3:#ec4899;
+  --grad:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);
+  --grad-text:linear-gradient(135deg,#818cf8,#c084fc,#f472b6);
+  --r:16px; --r-sm:10px;
+  --shadow:0 8px 32px rgba(0,0,0,.3); --shadow-lg:0 20px 60px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at 20% 50%,rgba(99,102,241,.08) 0,transparent 50%),
+             radial-gradient(circle at 80% 20%,rgba(168,85,247,.06) 0,transparent 50%),
+             radial-gradient(circle at 50% 80%,rgba(236,72,153,.05) 0,transparent 50%);
+  z-index:-1;pointer-events:none}
+.container{max-width:800px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;background:rgba(10,10,15,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.navbar .container{display:flex;justify-content:space-between;align-items:center}
+.navbar .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.navbar nav{display:flex;gap:28px}
+.navbar nav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;position:relative}
+.navbar nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--grad);transition:width .3s}
+.navbar nav a:hover{color:var(--text)}
+.navbar nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:100px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:.8rem;color:var(--muted);margin-bottom:32px}
+.hero-badge .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 3px rgba(34,197,94,.2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+.hero h1 .gradient{background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tagline{font-size:clamp(1rem,2vw,1.25rem);color:var(--muted);max-width:560px;margin-bottom:40px}
+
+/* FORM SECTION */
+form-section{padding:80px 0}
+.report-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:40px;max-width:600px;margin:0 auto}
+.report-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;margin-bottom:8px}
+.report-card p{color:var(--muted);margin-bottom:32px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:inherit;font-size:.9rem;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--border-h)}
+.form-group textarea{min-height:140px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:100px;font-size:.92rem;font-weight:600;text-decoration:none;transition:all .3s;border:none;cursor:pointer;width:100%;justify-content:center}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 20px rgba(99,102,241,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,.4)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border);margin-top:12px}
+.btn-secondary:hover{background:var(--card-h);border-color:var(--border-h);transform:translateY(-2px)}
+
+/* INFO BOX */
+.info-box{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:var(--r-sm);padding:20px;margin-top:32px}
+.info-box h3{font-size:.95rem;font-weight:600;margin-bottom:10px;color:#818cf8}
+.info-box ul{color:var(--muted);font-size:.88rem;padding-left:18px}
+.info-box li{margin-bottom:6px}
+
+/* FOOTER */
+footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--dim);font-size:.85rem}
+footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:640px){
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">IS.</a>
+    <nav>
+      <a href="index.html#bugbounty">Kembali ke Bug Bounty</a>
+      <a href="index.html#contact">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> Security Research</div>
+    <h1>Laporkan <span class="gradient">Bug</span> Keamanan</h1>
+    <p class="tagline">Gunakan formulir di bawah untuk mengirim laporan kerentanan keamanan. Semua laporan akan ditangani dengan rahasia dan etis.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="report-card">
+      <h2>Form Pelaporan</h2>
+      <p>Isi detail lengkap agar kami dapat memverifikasi dan memproses laporan Anda dengan cepat.</p>
+
+      <form action="mailto:security@iwansetiawan.dev?subject=[Bug Bounty] Laporan Kerentanan Keamanan" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap / Handle</label>
+            <input type="text" name="nama" placeholder="Contoh: John Doe / @handle" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="contoh@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Severity (Tingkat Keparahan)</label>
+          <select name="severity" required>
+            <option value="">Pilih severity</option>
+            <option value="Critical">Critical — RCE, Auth Bypass, Kebocoran Data Sensitif</option>
+            <option value="High">High — Stored XSS, Privilege Escalation, IDOR</option>
+            <option value="Medium">Medium — CSRF, Misconfiguration, Rate Limit Kurang</option>
+            <option value="Low">Low — Information Disclosure Minor, Reflected XSS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>URL / Komponen yang Terpengaruh</label>
+          <input type="url" name="url" placeholder="https://contoh.iwansetiawan.dev/halaman" required>
+        </div>
+
+        <div class="form-group">
+          <label>Deskripsi Kerentanan</label>
+          <textarea name="deskripsi" placeholder="Jelaskan bagaimana bug terjadi, dampak, dan langkah reproduksi..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Proof of Concept (PoC)</label>
+          <textarea name="poc" placeholder="Sertakan langkah-langkah reproduksi, screenshot, atau kode PoC (jika ada)."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Preferensi Kontak</label>
+          <select name="kontak">
+            <option value="Email">Email</option>
+            <option value="Telegram">Telegram</option>
+            <option value="GitHub">GitHub</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kirim Laporan</button>
+        <a href="mailto:security@iwansetiawan.dev" class="btn btn-secondary">Atau Langsung Email</a>
+      </form>
+
+      <div class="info-box">
+        <h3>📋 Apa yang harus disertakan?</h3>
+        <ul>
+          <li>Deskripsi singkat dan jelas tentang kerentanan</li>
+          <li>Langkah-langkah reproduksi (step-by-step)</li>
+          <li>URL atau komponen yang terpengaruh</li>
+          <li>Dampak potensi jika dieksploitasi</li>
+          <li>PoC atau screenshot (opsional tapi sangat membantu)</li>
+        </ul>
+      </div>
+
+      <div class="info-box" style="margin-top:24px;background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.2)">
+        <h3>⏱️ Timeline Tanggap</h3>
+        <ul>
+          <li><strong>Acknowledgment:</strong> ≤ 24 jam kerja</li>
+          <li><strong>Triage:</strong> ≤ 48 jam kerja</li>
+          <li><strong>Fix Critical:</strong> ≤ 48 jam</li>
+          <li><strong>Reward:</strong> Dibayarkan setelah fix diverifikasi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Iwan Setiawan. Crafted with <a href="#">♥</a> and code.</p>
+  </div>
+</footer>
+
+</body>
+</html>
